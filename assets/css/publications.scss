@@ -1,448 +1,252 @@
 ---
-# Only the main Sass file needs front matter (the dashes are enough)
+# Publications page only. Uses the tokens defined in main.css.
 ---
 
 @charset "utf-8";
 
-@import "minimal-mistakes/variables";
+.page-head .lede a { text-decoration: none; }
 
-// Publications styling with maximum specificity
-html body.layout--single {
-  #publications-container {
-    .publication-year {
-      // margin: 1em 0;
+.pub-year {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: .75rem;
+}
 
-      .year-header {
-        color: #2b6cb0;
-        font-size: 1.3em;
-        font-weight: 600;
-        margin: 1.5em 0 1em;
-        padding-bottom: 0.5em;
-        border-bottom: 2px solid rgba(43, 108, 176, 0.1);
-        letter-spacing: -0.02em;
+// Narrow: the year sits above its entries.
+.pub-year > .pub-year__label {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: .875rem;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
 
-        &:first-child {
-          margin-top: 0;
-        }
-      }
-    }
+.pub-year + .pub-year {
+  margin-top: 1.375rem;
+}
 
-    .publication-item {
-      background: white;
-      padding: 0.4em 0.6em;
-      margin-bottom: 0.4em;
-      border-radius: 3px;
-      border: 1px solid rgba(43, 108, 176, 0.08);
-      transition: all 0.2s ease;
-      
-      &:hover {
-        border-color: rgba(43, 108, 176, 0.15);
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
-      }
+@container content (min-width: 48rem) {
+  .pub-year {
+    // Reserve just enough room for a four-digit year, allowing for wider fonts.
+    grid-template-columns: minmax(3rem, max-content) minmax(0, 1fr);
+    column-gap: 1.875rem;
+  }
 
-      &:last-child {
-        margin-bottom: 0.7em;
-      }
+  .pub-year + .pub-year {
+    margin-top: 2.5rem;
+  }
 
-      .title {
-        a {
-          color: $primary-color;
-          text-decoration: none;
-          
-          &:hover {
-            text-decoration: underline;
-          }
-        }
-      }
-
-      .authors {
-        margin: 0.5em 0;
-        color: $text-color;
-      }
-
-      .venue {
-        font-style: italic;
-        color: $text-color;
-      }
-
-      .abstract {
-        margin: 1em 0;
-        color: $muted-text-color;
-      }
-
-      .links {
-        a {
-          color: $primary-color;
-          text-decoration: none;
-          margin-right: 1em;
-          
-          &:hover {
-            color: darken($primary-color, 10%);
-            text-decoration: underline;
-          }
-        }
-      }
-
-      .year {
-        color: $text-color;
-        font-weight: bold;
-      }
-    }
-
-    .publication-main {
-      position: relative;
-    }
-
-    .publication-title {
-      font-size: 0.9em;
-      font-weight: 500;
-      margin: 0 0 0.15em;
-      line-height: 1.3;
-      letter-spacing: -0.01em;
-      
-      a {
-        color: #1a202c;
-        text-decoration: none;
-        
-        &:hover {
-          color: #2b6cb0;
-        }
-      }
-    }
-
-    .publication-authors {
-      color: #1a202c;
-      font-size: 0.8em;
-      margin: 0.1em 0;
-      line-height: 1.3;
-      opacity: 0.9;
-    }
-
-    .publication-venue {
-      color: #4a5568;
-      font-size: 0.8em;
-      margin: 0.1em 0 0.2em;
-      font-style: italic;
-      line-height: 1.3;
-      
-      span {
-        color: #2b6cb0;
-        font-style: normal;
-        font-weight: 500;
-      }
-    }
-
-    .publication-links {
-      margin-top: 0.2em;
-      display: flex;
-      gap: 0.25em;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .publication-link {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.1em 0.3em;
-      font-size: 0.7em;
-      color: #2b6cb0;
-      background: rgba(43, 108, 176, 0.04);
-      border: 1px solid rgba(43, 108, 176, 0.12);
-      border-radius: 3px;
-      text-decoration: none;
-      transition: all 0.15s ease;
-      font-weight: 500;
-      
-      &:hover {
-        background: rgba(43, 108, 176, 0.08);
-        border-color: rgba(43, 108, 176, 0.2);
-        text-decoration: none;
-      }
-    }
-
-    .abstract-wrapper {
-      position: relative;
-      width: 100%;
-      margin-top: 0.15em;
-    }
-
-    .abstract-toggle {
-      background: none;
-      border: none;
-      color: #2b6cb0;
-      font-size: 0.7em;
-      cursor: pointer;
-      padding: 0.1em 0.3em;
-      margin-left: -0.3em;
-      text-decoration: none;
-      opacity: 0.85;
-      transition: all 0.15s ease;
-      font-weight: 500;
-      
-      &:hover {
-        opacity: 1;
-        background: rgba(43, 108, 176, 0.04);
-        border-radius: 3px;
-      }
-      
-      &.active {
-        opacity: 1;
-        color: darken(#2b6cb0, 10%);
-        background: rgba(43, 108, 176, 0.06);
-        border-radius: 3px;
-      }
-    }
-
-    .abstract-content {
-      margin: 0.2em 0 0;
-      padding: 0.4em 0.5em;
-      background: rgba(43, 108, 176, 0.02);
-      border-radius: 3px;
-      font-size: 0.7em;
-      line-height: 1.4;
-      color: #1a202c;
-      border: 1px solid rgba(43, 108, 176, 0.08);
-      opacity: 0.9;
-    }
-
-    @media (max-width: 768px) {
-      .publication-item {
-        padding: 0.3em 0.5em;
-      }
-
-      .publication-title {
-        font-size: 0.8em;
-      }
-
-      .publication-authors {
-        font-size: 0.7em;
-      }
-
-      .publication-venue {
-        font-size: 0.65em;
-      }
-
-      .publication-link {
-        font-size: 0.65em;
-      }
-    }
+  // Wide: the year sits in the rail and stays in view while its entries scroll.
+  .pub-year > .pub-year__label {
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
+    align-self: start;
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    line-height: 1.35;
+    font-variant-numeric: lining-nums tabular-nums;
   }
 }
 
-.publication-year {
-    margin: 0.3em 0;
-
-    h2 {
-        color: $primary-color;
-        font-size: 1em;
-        font-weight: 600;
-        margin: 0.7em 0 0.3em;
-        padding-bottom: 0.2em;
-        border-bottom: 1px solid rgba($primary-color, 0.08);
-        letter-spacing: -0.02em;
-    }
-
-    &:first-child h2 {
-        margin-top: 0;
-    }
+.pub-list {
+  display: grid;
+  // A shrinkable track, so a long abstract or formula cannot widen the page.
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-.publication-item {
-    background: white;
-    padding: 0.4em 0.6em;
-    margin-bottom: 0.3em;
-    border-radius: 3px;
-    border: 1px solid rgba($primary-color, 0.08);
-    transition: all 0.2s ease;
-    
-    &:hover {
-        border-color: rgba($primary-color, 0.15);
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
-    }
+.pub { min-inline-size: 0; }
 
-    &:last-child {
-        margin-bottom: 0.7em;
-    }
+.pub__title,
+.pub__authors,
+.pub__venue,
+.pub__abstract { overflow-wrap: anywhere; }
 
-    .title {
-        a {
-            color: $primary-color;
-            text-decoration: none;
-            
-            &:hover {
-                text-decoration: underline;
-            }
-        }
-    }
-
-    .authors {
-        margin: 0.5em 0;
-        color: $text-color;
-    }
-
-    .venue {
-        font-style: italic;
-        color: $text-color;
-    }
-
-    .abstract {
-        margin: 1em 0;
-        color: $muted-text-color;
-    }
-
-    .links {
-        a {
-            color: $primary-color;
-            text-decoration: none;
-            margin-right: 1em;
-            
-            &:hover {
-                color: darken($primary-color, 10%);
-                text-decoration: underline;
-            }
-        }
-    }
-
-    .year {
-        color: $text-color;
-        font-weight: bold;
-    }
+.pub__title {
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-wrap: pretty;
 }
 
-.publication-main {
-    position: relative;
+.pub__title-toggle {
+  display: block;
+  max-inline-size: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: start;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+  color: inherit;
+  cursor: pointer;
+  transition: color var(--hover-duration) ease;
+
+  &[aria-expanded="true"] { color: var(--link); }
 }
 
-.publication-title {
-    font-size: 0.9em;
-    font-weight: 500;
-    margin: 0 0 0.15em;
-    line-height: 1.3;
-    letter-spacing: -0.01em;
-    
-    a {
-        color: $text-color;
-        text-decoration: none;
-        
-        &:hover {
-            color: $primary-color;
-        }
-    }
+@media (hover: hover) and (pointer: fine) {
+  .pub__title-toggle:hover {
+    color: var(--link);
+    text-decoration: underline dotted 1px;
+    text-underline-offset: .2em;
+  }
 }
 
-.publication-authors {
-    color: $text-color;
-    font-size: 0.8em;
-    margin: 0.1em 0;
-    line-height: 1.3;
-    opacity: 0.9;
+.pub__authors {
+  margin-top: .1875rem;
+  color: var(--muted);
+  font-size: .90625rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+
+  strong { color: var(--ink); font-weight: 600; }
+  abbr { text-decoration: none; }
 }
 
-.publication-venue {
-    color: $muted-text-color;
-    font-size: 0.8em;
-    margin: 0.1em 0 0.2em;
-    font-style: italic;
-    line-height: 1.3;
-    
-    span {
-        color: $primary-color;
-        font-style: normal;
-        font-weight: 500;
-    }
+.pub__author { display: inline-block; }
+
+.pub__actions, .pub__resources {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
 }
 
-.publication-links {
-    margin-top: 0.2em;
-    display: flex;
-    gap: 0.25em;
-    flex-wrap: wrap;
-    align-items: center;
+.pub__actions {
+  margin-top: .25rem;
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.4;
 }
 
-.publication-link {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.1em 0.3em;
-    font-size: 0.7em;
-    color: $primary-color;
-    background: rgba($primary-color, 0.04);
-    border: 1px solid rgba($primary-color, 0.12);
-    border-radius: 3px;
-    text-decoration: none;
-    transition: all 0.15s ease;
-    font-weight: 500;
-    
-    &:hover {
-        background: rgba($primary-color, 0.08);
-        border-color: rgba($primary-color, 0.2);
-        text-decoration: none;
-    }
+@container content (max-width: 28rem) {
+  .pub__actions, .pub__resources { column-gap: .75rem; }
 }
 
-.abstract-wrapper {
-    position: relative;
-    width: 100%;
-    margin-top: 0.15em;
+.pub__venue {
+  padding: .1875rem .5rem;
+  border-radius: .25rem;
+  background: var(--venue-bg);
+  color: var(--venue-ink);
+  font-size: .8125rem;
+  font-weight: 600;
+  text-decoration: none;
 }
 
-.abstract-toggle {
-    background: none;
-    border: none;
-    color: $primary-color;
-    font-size: 0.7em;
-    cursor: pointer;
-    padding: 0.1em 0.3em;
-    margin-left: -0.3em;
-    text-decoration: none;
-    opacity: 0.85;
-    transition: all 0.15s ease;
-    font-weight: 500;
-    
-    &:hover {
-        opacity: 1;
-        background: rgba($primary-color, 0.04);
-        border-radius: 3px;
-    }
-    
-    &.active {
-        opacity: 1;
-        color: darken($primary-color, 10%);
-        background: rgba($primary-color, 0.06);
-        border-radius: 3px;
-    }
+.pub__where {
+  color: var(--ink);
+  font-weight: 500;
+  margin-bottom: .5rem;
 }
 
-.abstract-content {
-    margin: 0.2em 0 0;
-    padding: 0.4em 0.5em;
-    background: rgba($primary-color, 0.02);
-    border-radius: 3px;
-    font-size: 0.7em;
-    line-height: 1.4;
-    color: $text-color;
-    border: 1px solid rgba($primary-color, 0.08);
-    opacity: 0.9;
+.pub__link {
+  display: inline-flex;
+  align-items: center;
+  gap: .375rem;
+  min-height: 1.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+
+  .chevron { width: .4375rem; height: .4375rem; margin-inline-end: .1875rem; }
+  &[aria-expanded="true"] .chevron { rotate: 225deg; translate: 0 .125rem; }
+  &:hover, &:focus-visible {
+    color: var(--link-hover);
+    text-decoration: underline dotted 1px;
+    text-underline-offset: .2em;
+  }
 }
 
-@media (max-width: 768px) {
-    .publication-item {
-        padding: 0.3em 0.5em;
-    }
+@media (prefers-reduced-motion: no-preference) {
+  .pub__link .chevron { transition: rotate 180ms var(--ease-out), translate 180ms var(--ease-out); }
+}
 
-    .publication-title {
-        font-size: 0.8em;
-    }
+@media (pointer: coarse) {
+  .pub__link { min-height: 2.25rem; }
+  .pub__title-toggle { min-height: 1.75rem; }
+  .pub__actions, .pub__resources { row-gap: 0; }
+}
 
-    .publication-authors {
-        font-size: 0.7em;
-    }
+// No display rule here, so the hidden attribute keeps working.
+.pub__abstract {
+  max-width: 44rem;
+  margin-top: .75rem;
+  padding: 1rem 1.125rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: var(--shadow-border);
+  color: var(--text);
+  font-size: .9375rem;
+  line-height: 1.6;
+  min-inline-size: 0;
+  text-wrap: pretty;
+  transition: opacity 200ms ease-out;
 
-    .publication-venue {
-        font-size: 0.65em;
-    }
+  // Wide formulas scroll inside the abstract instead of widening the page.
+  mjx-container[display="true"] {
+    max-inline-size: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  mjx-container:not([display="true"]) { max-inline-size: 100%; }
+}
 
-    .publication-link {
-        font-size: 0.65em;
-    }
-} 
+@media (prefers-reduced-motion: no-preference) {
+  .pub__abstract { transition: opacity 200ms ease-out, translate 200ms var(--ease-out); }
+}
+
+@starting-style {
+  .pub__abstract { opacity: 0; translate: 0 -4px; }
+}
+
+/* Loading, error and no-script states
+   ========================================================================== */
+
+.pub-status {
+  color: var(--muted);
+  font-size: .9375rem;
+
+  &:not(:empty) { margin-bottom: 1rem; }
+}
+
+.no-js .pub-status { display: none; }
+
+.pub-error {
+  max-width: 40rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow-border);
+}
+
+// Keep bibliography links available if the page script doesn't run.
+.pub-fallback {
+  max-width: 40rem;
+  margin-bottom: 1.5rem;
+  color: var(--muted);
+  font-size: .9375rem;
+}
+
+.pub-error__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin-top: .875rem;
+}

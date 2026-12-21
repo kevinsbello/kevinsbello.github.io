@@ -1,0 +1,383 @@
+// Home: emphasize inline links with weight and color, then underline on interaction.
+.home .section a {
+  font-weight: 500;
+  text-decoration-line: none;
+  text-decoration-style: dotted;
+  text-decoration-color: currentColor;
+  text-underline-offset: .2em;
+}
+
+.home .section a:focus-visible {
+  text-decoration-line: underline;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home .section a:hover {
+    text-decoration-line: underline;
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Hero
+   ========================================================================== */
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(4.25rem, 19vw, 6rem);
+  grid-template-areas:
+    "id fig"
+    "actions actions";
+  align-items: center;
+  gap: .875rem 1rem;
+  padding-block: 1rem;
+}
+
+.hero h1 {
+  grid-area: id;
+  line-height: 1.05;
+  letter-spacing: -.025em;
+}
+
+.hero__actions {
+  grid-area: actions;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .625rem;
+
+  .profile-links { gap: inherit; }
+  .profile-links svg { width: 1.25rem; height: 1.25rem; }
+  .profile-links .ai { font-size: 1.5rem; }
+
+  a {
+    background: var(--paper);
+    border: 1px solid var(--ink-line);
+    color: var(--ink);
+
+    &:active { border-color: var(--ink); background: var(--hover); }
+  }
+}
+
+.hero__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: inherit;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero__actions a:hover {
+    background: var(--surface);
+    border-color: var(--ink);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero__actions a {
+    transition:
+      translate var(--hover-duration) var(--ease-out),
+      scale var(--press-duration) var(--ease-out),
+      background-color var(--hover-duration) ease,
+      border-color var(--hover-duration) ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .hero__actions a:hover { translate: 0 -2px; }
+  }
+
+  .hero__actions a:active { translate: 0; scale: var(--press-scale); }
+}
+
+.hero__portrait {
+  grid-area: fig;
+  justify-self: center;
+  width: 100%;
+  height: auto;
+  max-width: 7.75rem;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+  outline: 1px solid var(--image-outline);
+  outline-offset: -1px;
+  background: var(--image-placeholder);
+}
+
+// Very narrow column (or very large text): the portrait sits below the name.
+@container content (max-width: 19.99rem) {
+  .hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "id" "fig" "actions";
+  }
+  .hero__portrait { max-width: 5rem; justify-self: start; }
+}
+
+@container content (max-width: 29.99rem) {
+  .hero__actions { gap: .5rem; }
+  .hero__buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    flex: 1 1 11rem;
+    .btn { padding-inline: .375rem; gap: .375rem; }
+  }
+}
+
+@container content (max-width: 22.49rem) {
+  .hero__buttons .btn i { display: none; }
+}
+
+@container content (min-width: 48rem) {
+  .hero__grid {
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    grid-template-areas:
+      "fig id"
+      "fig actions";
+    column-gap: var(--gutter);
+    row-gap: 1rem;
+    padding-block: 1.25rem;
+
+    h1 { align-self: end; }
+    .hero__actions { align-self: start; }
+    .hero__portrait { justify-self: start; }
+  }
+}
+
+/* Section rails
+   ========================================================================== */
+
+.rail-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  list-style: none;
+  margin: .625rem 0 0;
+  padding: 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: .8125rem;
+  line-height: 1.5;
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+  }
+
+  li::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 1px;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+}
+
+// Below the biography on phones, beneath the section heading on wider screens.
+.rail-path {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  list-style: none;
+  margin: .25rem 0 0;
+  padding: 0;
+  color: var(--ink);
+  font-size: .875rem;
+  line-height: 1.45;
+
+  span {
+    display: block;
+    font: .75rem/1.5 var(--font-mono);
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  li[aria-current="true"] span { color: var(--accent); }
+}
+
+@container content (max-width: 21.99rem) {
+  .rail-path { grid-template-columns: 1fr; gap: .625rem; }
+}
+
+@container content (min-width: 48rem) {
+  .rail-topics {
+    flex-direction: column;
+    gap: .5rem;
+    margin-top: 1.25rem;
+  }
+
+  .about {
+    grid-template-rows: auto 1fr;
+    align-items: start;
+
+    .section__body { grid-area: 1 / 2 / span 2; }
+  }
+
+  .rail-path {
+    display: block;
+
+    li {
+      position: relative;
+      padding-inline-start: 1.375rem;
+      padding-bottom: 1.125rem;
+    }
+
+    li:last-child { padding-bottom: 0; }
+
+    li::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 0;
+      top: 5px;
+      width: 7px;
+      height: 7px;
+      border-radius: 1.5px;
+      background: var(--ink);
+      opacity: .55;
+    }
+
+    li[aria-current="true"]::before { background: var(--accent); opacity: 1; }
+
+    // The shaft starts under the upward arrowhead, toward the present.
+    li:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      inset-inline-start: 3px;
+      top: 21px;
+      bottom: 0;
+      width: 1px;
+      background: var(--control-border);
+    }
+
+    li:not(:last-child) span::after {
+      content: "";
+      position: absolute;
+      inset-inline-start: -1px;
+      top: 16px;
+      width: 9px;
+      height: 6px;
+      background: var(--control-border);
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    }
+  }
+}
+
+/* News
+   ========================================================================== */
+
+@container content (min-width: 48rem) {
+  // Put the date and marker beside the heading so the story starts on the prose column.
+  .recent-news { margin-inline-start: calc(0px - var(--date-w) - var(--marker-gap)); }
+}
+
+.earlier-news {
+  max-width: 44rem;
+  color: var(--text);
+  font-size: .9375rem;
+  line-height: 1.55;
+
+  ul {
+    margin: 0;
+    padding-inline-start: 1.125rem;
+    list-style-type: square;
+  }
+  li + li { margin-top: .5em; }
+  li::marker { color: var(--accent); }
+}
+
+/* Service
+   ========================================================================== */
+
+.home .section:last-child { padding-bottom: 0; }
+
+.service {
+  --role-label: 5.25rem;
+  text-wrap: pretty;
+}
+
+// The logo and years occupy the space beside Service, like the dates in News.
+@container content (min-width: 48rem) {
+  .service {
+    margin-inline-start: calc(0px - var(--role-label));
+  }
+}
+
+@container content (min-width: 64rem) {
+  .service { --role-label: 7.25rem; }
+}
+
+.service-roles, .reviewing ul {
+  list-style: none;
+  padding: 0;
+
+  li {
+    display: grid;
+    grid-template-columns: var(--role-label) minmax(0, 1fr);
+    align-items: baseline;
+    justify-items: start;
+  }
+
+  time, .years {
+    color: var(--muted);
+    font: .8125rem/1.5 var(--font-mono);
+    white-space: nowrap;
+  }
+}
+
+.service-roles {
+  li + li { margin-top: .5rem; }
+  strong { font-weight: 500; }
+}
+
+.journal-role {
+  margin-bottom: 1.25rem;
+
+  img {
+    align-self: center;
+    width: 58%;
+    height: auto;
+    filter: var(--journal-filter);
+    mix-blend-mode: var(--journal-blend);
+  }
+
+  p + p {
+    margin-top: .125rem;
+    color: var(--muted);
+    font: .9375rem/1.5 var(--font-body);
+  }
+}
+
+@container content (max-width: 19.99rem) {
+  .service-roles li, .reviewing ul li {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: .25rem;
+  }
+  .journal-role img { width: 3rem; }
+}
+
+.service > h3 {
+  margin-block: 1.75rem 1rem;
+  font-size: 1.1875rem;
+}
+
+.reviewing {
+  display: grid;
+  row-gap: .5rem;
+  font-size: .9375rem;
+  line-height: 1.55;
+
+  h4 { font-size: 1rem; }
+  a { text-wrap: balance; }
+  li + li { margin-top: .375em; }
+}
+
+@container content (max-width: 39.99rem) {
+  .reviewing ul + h4 { margin-top: .875rem; }
+}
+
+@container content (min-width: 40rem) {
+  .reviewing {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    grid-template-rows: auto 1fr;
+    grid-auto-flow: column;
+    column-gap: 2rem;
+  }
+}

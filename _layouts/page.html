@@ -1,0 +1,17 @@
+---
+layout: default
+---
+<main id="main" class="page">
+  <header class="band page-head">
+    <div class="shell page-head__inner">
+      <h1>{{ page.heading | default: page.title }}</h1>
+      {% if page.lede %}<p class="lede">{{ page.lede | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>{% endif %}
+    </div>
+  </header>
+  <div class="shell page-body">
+    {{ content }}
+  </div>
+</main>
+{% if page.mathjax %}
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+{% endif %}

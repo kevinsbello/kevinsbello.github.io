@@ -5,10 +5,13 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="shortcut icon" href="/favicon.ico" />
 <link rel="stylesheet" href="/assets/css/academicons.min.css"/>
+{% if page.url == '/publications/' %}
+<link rel="stylesheet" href="{{ '/assets/css/publications.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+{% endif %}
 <script src="https://kit.fontawesome.com/410b36b28e.js" crossorigin="anonymous"></script>
 
 <!-- Override theme's default JavaScript -->
 <script src="{{ '/assets/js/main.min.js' | relative_url }}"></script>
-<script src="{{ '/assets/js/custom.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/custom.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 
 <!-- end custom head snippets -->

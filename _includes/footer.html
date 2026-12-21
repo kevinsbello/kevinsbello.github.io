@@ -1,23 +1,17 @@
-<!-- <div class="page__footer-follow"> -->
-  <!-- <ul class="social-icons">
-    {% if site.data.ui-text[site.locale].follow_label %}
-      <li><strong>{{ site.data.ui-text[site.locale].follow_label }}</strong></li>
-    {% endif %}
-
-    {% if site.footer.links %}
-      {% for link in site.footer.links %}
-        {% if link.label and link.url %}
-          <li><a href="{{ link.url }}" rel="nofollow noopener noreferrer"><i class="{{ link.icon | default: 'fas fa-link' }}" aria-hidden="true"></i> {{ link.label }}</a></li>
-        {% endif %}
-      {% endfor %}
-    {% endif %}
-
-    {% unless site.atom_feed.hide %}
-      <li><a href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ '/feed.xml' | relative_url }}{% endif %}"><i class="fas fa-fw fa-rss-square" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].feed_label | default: "Feed" }}</a></li>
-    {% endunless %}
-  </ul> -->
-<!-- </div> -->
-
-<div class="page__footer-copyright small">&copy;
-   {{ site.time | date: '%Y' }} {{ site.name | default: site.title }}. {{ site.data.ui-text[site.locale].powered_by | default: "Powered by" }} <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/minimal-mistakes-jekyll-theme/" rel="nofollow">Minimal Mistakes</a>.
+<div class="shell site-footer">
+  <a class="site-footer__copy" href="{{ '/' | relative_url }}">
+    {% include brand-mark.html %}
+    <span>&copy; {{ site.time | date: '%Y' }} {{ site.name | default: site.title }}</span>
+  </a>
+  <ul class="site-footer__links profile-links">
+    <li>
+      <a href="mailto:{{ site.author.email }}" aria-label="Email {{ site.name }}" title="{{ site.author.email }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="2" y="4.5" width="20" height="15" rx="2.5"/>
+          <path d="M3 6l8 6a1.7 1.7 0 0 0 2 0l8-6"/>
+        </svg>
+      </a>
+    </li>
+    {% include profile-links.html %}
+  </ul>
 </div>

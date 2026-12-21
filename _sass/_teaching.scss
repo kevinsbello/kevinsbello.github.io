@@ -1,78 +1,47 @@
-.teaching-section {
-  margin: 1em 0;
+// Teaching: role in the rail, courses on the shared ledger.
 
-  h2 {
-    color: $primary-color;
-    border-bottom: 2px solid $primary-color;
-    padding-bottom: 0.3em;
-    margin-bottom: 1em;
-    font-size: 1.4em;
-  }
+.teaching-role + .teaching-role {
+  margin-top: clamp(1.75rem, 4vw, 2.5rem);
+  padding-top: clamp(1.75rem, 4vw, 2.5rem);
+}
 
+.teaching-role .section__rail h2 {
+  font-size: 1.25rem;
+}
+
+@container content (max-width: 19.99rem) {
+  .teaching-role .section__rail h2 { font-size: clamp(1.125rem, 6.75cqi, 1.3125rem); }
+}
+
+.courses { max-width: 44rem; }
+
+.course {
   h3 {
-    color: $info-color;
-    margin: .5em 0 0.5em;
-    font-size: 1em;
+    font-size: 1.0625rem;
+    line-height: 1.45;
+    text-wrap: pretty;
+
+    a { color: inherit; text-decoration: none; }
   }
+
+  p { color: var(--text); }
 }
 
-.teaching-role {
-  margin-bottom: 1.5em;
-  h3 {
-    font-size: 1em;
-  }
-  ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
+.course__code {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: .8125rem;
+  font-weight: 400;
+  white-space: nowrap;
 }
 
-.teaching-item {
-  background: #fff;
-  border-radius: 6px;
-  padding: 0.8em 1em;
-  margin-bottom: 0.8em;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  border: 1px solid #e3e3e3;
-  
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
-  }
+.course .course__note {
+  color: var(--muted);
+  font-size: .9375rem;
 
-  strong {
-    color: $primary-color;
-    font-size: 0.95em;
-    display: block;
-    margin-bottom: 0.2em;
-    font-weight: 600;
-  }
-
-  p {
-    margin: 0.3em 0;
-  }
+  a { text-decoration: none; }
 }
 
-.institution {
-  color: $text-color;
-  font-style: italic;
-  margin: 0.2em 0;
-  font-size: 0.9em;
+@media (hover: hover) and (pointer: fine) {
+  .course h3 a:hover { color: var(--link); }
 }
-
-.professor {
-  color: $text-color;
-  font-size: 0.85em;
-  margin-top: 0.2em;
-  
-  a {
-    color: $link-color;
-    text-decoration: none;
-    
-    &:hover {
-      text-decoration: underline;
-    }
-  }
-} 

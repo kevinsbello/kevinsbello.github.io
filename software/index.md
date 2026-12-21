@@ -1,48 +1,48 @@
 ---
-layout: single
-author_profile: true
-classes: wide
+layout: page
 title: Software
 ---
 
 {::options auto_ids="false" /}
 
-## Software
+<div class="projects">
 
-<div class='software' markdown='1'>
+<article class="project" aria-labelledby="dagma">
+  <h2 id="dagma">DAGMA</h2>
+  <p><a href="https://pypi.org/project/dagma/"><code>dagma</code></a> learns directed acyclic graphs from data. It uses a log-determinant constraint to rule out cycles and supports both linear and nonlinear models.</p>
+  <ul class="project__links">
+    <li><a class="chip" href="https://proceedings.neurips.cc/paper_files/paper/2022/hash/36e2967f87c3362e37cf988781a887ad-Abstract-Conference.html" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i>Paper<span class="chip__arrow" aria-hidden="true">↗</span></a></li>
+    <li><a class="chip" href="https://github.com/kevinsbello/dagma" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>Code<span class="chip__arrow" aria-hidden="true">↗</span></a></li>
+    <li><a class="chip" href="https://dagma.readthedocs.io/en/latest/" target="_blank" rel="noopener"><i class="fas fa-book" aria-hidden="true"></i>Documentation<span class="chip__arrow" aria-hidden="true">↗</span></a></li>
+  </ul>
+</article>
 
-> ### iSCAN
-> The [`iscan-dag`][iscan_pip] library is a Python 3 package designed for detecting which variables, if any, have undergo a casual mechanism shift given multiple heterogeneous datasets. iSCAN does not make parametric assumptions on the functional relationship between causal variables.
-> 
-> <div class="links" markdown="1">
-> [<i class="fas fa-file-alt"></i> Paper][iscan_paper]{:target="_blank"} [<i class="fab fa-github"></i> Code][iscan_code]{:target="_blank"} [<i class="fas fa-book"></i> Documentation][iscan_doc]{:target="_blank"}
-> </div>
+<article class="project" aria-labelledby="dagrad">
+  <h2 id="dagrad">dagrad</h2>
+  <p>A Python library for comparing gradient-based structure learning methods, including DAGMA, NOTEARS and TOPO. You can vary the scoring function, constraints and optimizer and run experiments on CPUs or GPUs.</p>
+  <ul class="project__links">
+    <li><a class="chip" href="https://github.com/Duntrain/dagrad" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>Code<span class="chip__arrow" aria-hidden="true">↗</span></a></li>
+    <li><a class="chip" href="https://dagrad-test.readthedocs.io/en/latest/" target="_blank" rel="noopener"><i class="fas fa-book" aria-hidden="true"></i>Documentation<span class="chip__arrow" aria-hidden="true">↗</span></a></li>
+  </ul>
+</article>
 
-> ### TOPO
-> Improved continuous constrained optimization for DAG structure learning with optimality guarantees. TOPO can be used with any loss function and includes implementations for both linear and nonlinear (e.g. neural network) models.
-> 
-> <div class="links" markdown="1">
-> [<i class="fas fa-file-alt"></i> Paper][topo_paper]{:target="_blank"} [<i class="fab fa-github"></i> Code][topo_code]{:target="_blank"}
-> </div>
+<article class="project" aria-labelledby="iscan">
+  <h2 id="iscan">iSCAN</h2>
+  <p><a href="https://pypi.org/project/iscan-dag/"><code>iscan-dag</code></a> identifies which variables have undergone a change in causal mechanism across environments, without learning a separate causal graph for each environment.</p>
+  <ul class="project__links">
+    <li><a class="chip" href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/8c1d92835eb4e601f396c97ec60439fe-Abstract-Conference.html" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i>Paper<span class="chip__arrow" aria-hidden="true">↗</span></a></li>
+    <li><a class="chip" href="https://github.com/kevinsbello/iscan" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>Code<span class="chip__arrow" aria-hidden="true">↗</span></a></li>
+    <li><a class="chip" href="https://iscan-dag.readthedocs.io/en/latest/" target="_blank" rel="noopener"><i class="fas fa-book" aria-hidden="true"></i>Documentation<span class="chip__arrow" aria-hidden="true">↗</span></a></li>
+  </ul>
+</article>
 
-> ### DAGMA
-> The [`dagma`][dagma_pip] library is a Python 3 package that provides faster and more accurate continuous constrained optimization for structure learning based on a new acyclicity characterization via the log-det function. DAGMA can be used with any loss function and includes implementations for both linear and nonlinear (e.g. neural networks) models.
-> 
-> <div class="links" markdown="1">
-> [<i class="fas fa-file-alt"></i> Paper][dagma_paper]{:target="_blank"} [<i class="fab fa-github"></i> Code][dagma_code]{:target="_blank"} [<i class="fas fa-book"></i> Documentation][dagma_doc]{:target="_blank"}
-> </div>
+<article class="project" aria-labelledby="topo">
+  <h2 id="topo">TOPO</h2>
+  <p>TOPO learns directed acyclic graphs by combining continuous optimization with a search over topological orderings. It supports both linear and nonlinear models.</p>
+  <ul class="project__links">
+    <li><a class="chip" href="https://proceedings.mlr.press/v202/deng23a.html" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i>Paper<span class="chip__arrow" aria-hidden="true">↗</span></a></li>
+    <li><a class="chip" href="https://github.com/Duntrain/TOPO" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>Code<span class="chip__arrow" aria-hidden="true">↗</span></a></li>
+  </ul>
+</article>
 
 </div>
-
-[dagma_paper]: https://arxiv.org/abs/2209.08037
-[dagma_code]: https://github.com/kevinsbello/dagma
-[dagma_doc]: https://dagma.readthedocs.io/en/latest/
-[dagma_pip]: https://pypi.org/project/dagma/
-
-[topo_code]: https://github.com/Duntrain/TOPO
-[topo_paper]: https://arxiv.org/abs/2305.17277
-
-[iscan_paper]: https://arxiv.org/abs/2306.17361
-[iscan_code]: https://github.com/kevinsbello/iscan
-[iscan_doc]: https://iscan-dag.readthedocs.io/en/latest/
-[iscan_pip]: https://pypi.org/project/iscan-dag/
