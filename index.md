@@ -7,7 +7,12 @@ layout: profile
 <header class="band hero">
   <div class="shell hero__grid">
     <h1>{{ site.name }}</h1>
-    <img class="hero__portrait" src="{{ site.author.avatar | relative_url }}" width="3695" height="4585" alt="" decoding="async" fetchpriority="high">
+    <img class="hero__portrait"
+         src="{{ site.author.avatar | relative_url }}"
+         srcset="{{ '/images/me-1x.webp' | relative_url }} 1x,
+                 {{ '/images/me-2x.webp' | relative_url }} 2x,
+                 {{ '/images/me-3x.webp' | relative_url }} 3x"
+         width="125" height="155" alt="" decoding="async" fetchpriority="high">
     <div class="hero__actions">
       <div class="hero__buttons">
         <a class="btn" href="{{ cv.url | relative_url }}" type="application/pdf"><i class="far fa-file-alt" aria-hidden="true"></i>View CV<span class="visually-hidden"> (PDF)</span></a>
